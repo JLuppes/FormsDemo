@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block content %}
+<h2>Admin Profiles</h2>
+
+{% if name_filter %}
+<h3>Filter Applied: Name = {{name_filter}}</h3>
+{% endif %}
+
+<form method="POST">
+<div>
+<label for="name_search">Search Names:</label>
+<input id="name_search" name="name_search">
+</div>
+
+<button type="submit">Search</button>
+</form>
+
+
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Quan</th>
+        <th>Comments</th>
+        <th>Relation</th>
+        <th>Accommodations</th>
+        <th>Created At</th>
+    </tr>
+    {% for profile in profiles %}
+    <tr>
+        <td>{{profile.id}}</td>
+        <td>{{profile.name}}</td>
+        <td>{{profile.email}}</td>
+        <td>{{profile.quan}}</td>
+        <td>{{profile.comments}}</td>
+        <td>{{profile.rel}}</td>
+        <td>{{profile.accommodations}}</td>
+        <td>{{profile.created_at}}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock content %}
